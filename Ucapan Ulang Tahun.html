@@ -1123,26 +1123,26 @@
         <!-- LETTER 2 — from sender, hidden until revealed -->
         <div class="sender-wrap" id="senderWrap">
           <article class="paper sender">
-            <div class="stamp v2">dari<b>dia</b>untuk kamu</div>
+            <div class="stamp v2">dari<b>dia</b>untuk uci</div>
 
-            <p class="salut">Hai Suci.</p>
+            <p class="salut">Hai ucii.</p>
 
-            <p>Kalau kamu baca ini, berarti kamu udah kenalan sama si biru kecil itu. Semoga dia udah dapet nama yang
+            <p>Kalau uci baca ini, berarti uci udah kenalan sama si biru kecil itu. Semoga dia udah dapet nama yang
               bagus.</p>
 
-            <p>Aku nggak tahu harus mulai dari mana, jadi aku mulai dari yang paling penting aja.</p>
+            <p>Aa nggak tahu harus mulai dari mana, jadi aa mulai dari yang paling penting aja.</p>
 
             <p class="pull">Selamat ulang tahun.</p>
 
-            <p>Aku nggak tahu harus ngasih apa, jadi aku pilih sesuatu yang bisa nemenin kamu waktu aku nggak bisa.
+            <p>Aa nggak tahu harus ngasih apa, jadi aa pilih sesuatu yang bisa nemenin uci waktu aa nggak bisa.
               Boneka kecil, warna biru, karena kita sama-sama suka warna itu. Hal kecil, tapi semoga cukup buat bikin
-              kamu tahu kalau ada orang yang mikirin kamu.</p>
+              uci tahu kalau ada orang yang mikirin uci.</p>
 
-            <p>Semoga tahun ini lebih baik dari tahun kemarin. Semoga kamu sehat, semoga kamu bahagia, dan semoga
-              hal-hal baik datang ke kamu lebih sering dari yang kamu kira.</p>
+            <p>Semoga tahun ini lebih baik dari tahun kemarin. Semoga uci sehat, semoga uci bahagia, dan semoga
+              hal-hal baik datang ke uci lebih sering dari yang uci kira.</p>
 
             <div class="sign">
-              Dari aku,<br />
+              Dari aa,<br />
               Nur Paujiana
             </div>
           </article>
@@ -1370,9 +1370,12 @@
         }, 350);
       });
 
-      // restart — TAMBAH entry baru, data lama TETAP
+      // restart — reset ke layar nama, hapus nama tersimpan supaya refresh juga ikut reset
       document.getElementById('restart').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
         input.value = '';
+        document.getElementById('nameOut').textContent = 'si biru';
+        l1.textContent = '';
         updateBtn();
         senderWrap.classList.remove('show');
         revealBtn.disabled = false;

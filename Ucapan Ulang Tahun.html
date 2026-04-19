@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<title>untuk Suci ✦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night-top:#0a1a3a;
+    --night-mid:#12326a;
+    --night-bot:#1e4a8f;
+    --ink:#eaf2ff;
+    --ink-soft:#aec3e6;
+    --blue:#6ea6e3;
+    --blue-deep:#3a6cc2;
+    --blue-bright:#8fc0ff;
+    --bear:#6ea6e3;
+    --bear-dark:#4b84c9;
+    --bear-darker:#2f5ea8;
+    --bear-light:#a7cdf2;
+    --bow:#e86a5c;
+    --bow-dark:#c0493d;
+    --tongue:#ff9ab0;
+    --paper:#f4e8cc;
+    --paper-2:#ead9b0;
+    --paper-ink:#3a2e1c;
+    --paper-ink-soft:#6b5a3d;
+    --paper-edge:#c9b483;
+    --accent:#a56a2b;
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  html,body{min-height:100%;}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(ellipse at 50% 120%, #2a5fb0 0%, transparent 60%),
+      radial-gradient(ellipse at 20% -10%, #1b3d7a 0%, transparent 55%),
+      linear-gradient(180deg, #07153a 0%, #0f2a5e 45%, #1b4285 100%);
+    min-height:100vh;
+    min-height:100dvh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---- ambient sky ---- */
+  .sky-bg{
+    position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+  }
+  .star{
+    position:absolute;
+    width:2px;height:2px;border-radius:50%;
+    background:#fff;
+    opacity:.8;
+    animation:twinkle 3.4s ease-in-out infinite;
+    box-shadow:0 0 6px rgba(255,255,255,.7);
+  }
+  .star.big{width:3px;height:3px;}
+  @keyframes twinkle{
+    0%,100%{opacity:.25;transform:scale(.9);}
+    50%{opacity:1;transform:scale(1.15);}
+  }
+  .cloud{
+    position:absolute;
+    opacity:.22;
+    animation:drift 40s linear infinite;
+    filter:blur(.4px);
+  }
+  @keyframes drift{
+    0%{transform:translateX(-10vw);}
+    100%{transform:translateX(110vw);}
+  }
+  .dust{
+    position:absolute;
+    width:4px;height:4px;border-radius:50%;
+    background:rgba(180,210,255,.5);
+    box-shadow:0 0 8px rgba(180,210,255,.6);
+    animation:rise 14s linear infinite;
+  }
+  @keyframes rise{
+    0%{transform:translateY(30px);opacity:0;}
+    15%{opacity:1;}
+    85%{opacity:1;}
+    100%{transform:translateY(-110vh);opacity:0;}
+  }
+  .moon{
+    position:absolute;top:8%;right:8%;
+    width:70px;height:70px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #fff8e0 0%, #f5e4a8 60%, #d8bf72 100%);
+    box-shadow:0 0 40px rgba(255,236,170,.35);
+    opacity:.85;
+  }
+  .moon::after{
+    content:"";position:absolute;inset:6px;border-radius:50%;
+    background:radial-gradient(circle at 65% 35%, transparent 55%, rgba(0,0,0,.08) 100%);
+  }
+
+  /* ---- page stack ---- */
+  .stage{position:relative;width:100%;min-height:100vh;min-height:100dvh;z-index:1;}
+  .screen{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    padding:28px 22px 40px;
+    opacity:0;pointer-events:none;
+    transition:opacity .7s ease;
+    min-height:100vh;min-height:100dvh;
+  }
+  .screen.active{opacity:1;pointer-events:auto;position:relative;}
+
+  /* ================= SCREEN 1 ================= */
+  #s1 .wrap{
+    width:100%;max-width:440px;
+    display:flex;flex-direction:column;align-items:center;
+    gap:14px;
+  }
+  .bear-stage{
+    position:relative;width:100%;
+    aspect-ratio:1/0.95;
+    display:flex;align-items:center;justify-content:center;
+    margin-top:6px;
+  }
+  .bear-glow{
+    position:absolute;inset:14% 18%;
+    background:radial-gradient(ellipse, rgba(143,192,255,.45) 0%, rgba(143,192,255,0) 65%);
+    filter:blur(6px);
+    animation:pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:.65;transform:scale(1);}
+    50%{opacity:1;transform:scale(1.08);}
+  }
+  .bear-float{
+    position:relative;
+    width:66%;max-width:280px;
+    animation:float 4.2s ease-in-out infinite;
+    filter:drop-shadow(0 18px 22px rgba(10,26,80,.45));
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(-1deg);}
+    50%{transform:translateY(-14px) rotate(1.5deg);}
+  }
+
+  .hello{
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    font-size:clamp(28px,7.5vw,34px);
+    color:#fff;
+    text-align:center;
+    margin:8px 0 0;
+    letter-spacing:-.01em;
+    text-shadow:0 2px 20px rgba(100,160,255,.3);
+  }
+  .sub{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:clamp(15px,4vw,16.5px);
+    line-height:1.55;
+    margin:0 6px;
+    text-wrap:pretty;
+  }
+
+  .name-label{
+    font-family:'Caveat',cursive;
+    color:#d9e8ff;
+    font-size:22px;
+    align-self:flex-start;
+    margin:6px 0 0 14px;
+    transform:rotate(-2deg);
+    white-space:nowrap;
+    line-height:1.1;
+  }
+  .field{width:100%;position:relative;}
+  .field input{
+    width:100%;
+    padding:16px 18px;
+    border:2px solid rgba(180,210,255,.25);
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-radius:999px;
+    font:600 16px 'Nunito',sans-serif;
+    color:#fff;
+    outline:none;
+    transition:border-color .2s, box-shadow .2s, background .2s;
+  }
+  .field input::placeholder{color:#a0b8dc;font-weight:500;}
+  .field input:focus{
+    border-color:var(--blue-bright);
+    background:rgba(255,255,255,.14);
+    box-shadow:0 0 0 6px rgba(143,192,255,.18);
+  }
+
+  .btn{
+    width:100%;
+    padding:16px 20px;
+    border:none;
+    border-radius:999px;
+    background:linear-gradient(180deg,#6ea6e3,#3a6cc2);
+    color:#fff;
+    font:700 16px 'Quicksand',sans-serif;
+    letter-spacing:.02em;
+    cursor:pointer;
+    opacity:.4;
+    pointer-events:none;
+    transition:transform .15s, opacity .25s, box-shadow .25s, filter .2s;
+    box-shadow:0 10px 24px rgba(47,94,168,.4), 0 0 0 1px rgba(255,255,255,.1) inset;
+  }
+  .btn.ready{opacity:1;pointer-events:auto;}
+  .btn.ready:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 14px 28px rgba(47,94,168,.55);}
+  .btn.ready:active{transform:translateY(1px);}
+
+  .hint{
+    font-size:13px;color:var(--ink-soft);opacity:.7;
+    margin-top:2px;font-style:italic;
+  }
+
+  /* ================= SCREEN 2 ================= */
+  #s2 .lines{
+    display:flex;flex-direction:column;gap:22px;
+    align-items:center;text-align:center;
+    max-width:520px;padding:0 20px;
+  }
+  .line{
+    opacity:0;transform:translateY(12px);
+    transition:opacity 1s ease, transform 1s ease;
+    font-family:'Quicksand',sans-serif;
+    color:#eaf2ff;
+    font-weight:600;
+    font-size:clamp(20px,5.2vw,26px);
+    line-height:1.35;
+  }
+  .line.show{opacity:1;transform:translateY(0);}
+  .line.name{
+    font-family:'Caveat',cursive;
+    font-weight:700;
+    font-size:clamp(44px,10vw,60px);
+    color:#fff;
+    text-shadow:0 2px 24px rgba(143,192,255,.4);
+  }
+  .tiny-orb{
+    width:14px;height:14px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #fff, #8fc0ff 60%, #3a6cc2 100%);
+    box-shadow:0 0 24px rgba(143,192,255,.7);
+    opacity:0;
+    transition:opacity 1s ease;
+    margin-bottom:6px;
+  }
+  .tiny-orb.show{opacity:1;animation:orbBob 2.6s ease-in-out infinite;}
+  @keyframes orbBob{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-6px);}
+  }
+
+  /* ================= SCREEN 3 & 4 (scrolling letters) ================= */
+  #s3{
+    padding:38px 18px 80px;
+    align-items:flex-start;justify-content:flex-start;
+  }
+  .letters{
+    width:100%;max-width:580px;margin:0 auto;
+    display:flex;flex-direction:column;gap:32px;
+  }
+  .letter-head{text-align:center;margin:4px 0 6px;}
+  .letter-head .kicker{
+    font-family:'Caveat',cursive;
+    font-size:22px;letter-spacing:.02em;
+    color:var(--blue-bright);
+  }
+  .letter-head h2{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(26px,6.4vw,30px);
+    margin:2px 0 0;
+    color:#fff;
+    letter-spacing:-.01em;
+  }
+
+  .paper{
+    position:relative;
+    background:
+      linear-gradient(180deg, #f6ecd0 0%, #ead9b0 100%);
+    color:var(--paper-ink);
+    border-radius:4px;
+    padding:42px 26px 34px;
+    box-shadow:
+      0 0 0 1px rgba(138,110,60,.28),
+      0 30px 60px -20px rgba(0,10,40,.6),
+      0 10px 20px rgba(0,10,40,.25);
+    font-family:'Fraunces',serif;
+    font-size:17px;
+    line-height:1.8;
+  }
+  .paper + .paper{margin-top:0;}
+  .paper.sender{
+    background:linear-gradient(180deg, #efe3c2 0%, #dcc998 100%);
+    transform:rotate(-.4deg);
+  }
+  .paper p{margin:0 0 1em;text-wrap:pretty;}
+  .paper p:last-child{margin-bottom:0;}
+  .paper .salut{
+    font-family:'Caveat',cursive;
+    font-size:28px;
+    color:#2a3f66;
+    margin-bottom:.5em;
+    line-height:1.2;
+  }
+  .paper em{color:var(--accent);font-style:italic;}
+  .paper .pull{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:19px;
+    color:#2a3f66;
+    text-align:center;
+    padding:12px 8px;
+    border-top:1px dashed rgba(138,110,60,.45);
+    border-bottom:1px dashed rgba(138,110,60,.45);
+    margin:16px 0;
+  }
+  .paper .sign{
+    margin-top:22px;
+    text-align:right;
+    font-family:'Caveat',cursive;
+    font-size:26px;
+    color:#2a3f66;
+    line-height:1.25;
+  }
+  .paper .sign small{
+    display:block;
+    font-family:'Nunito',sans-serif;
+    font-size:11px;
+    color:var(--paper-ink-soft);
+    font-style:normal;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    margin-top:6px;
+  }
+  .stamp{
+    position:absolute;
+    top:14px;right:16px;
+    transform:rotate(8deg);
+    border:2px solid rgba(192,73,61,.65);
+    color:rgba(192,73,61,.8);
+    padding:4px 8px 3px;
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    font-size:10px;
+    letter-spacing:.2em;
+    border-radius:4px;
+    text-align:center;
+    line-height:1.1;
+    background:rgba(255,255,255,.1);
+  }
+  .stamp b{display:block;font-size:13px;letter-spacing:.15em;}
+  .stamp.v2{
+    transform:rotate(-6deg);
+    border-color:rgba(54,88,150,.55);
+    color:rgba(54,88,150,.75);
+  }
+
+  /* link to reveal screen 4 */
+  .reveal-link{
+    display:inline-block;
+    margin-top:8px;
+    font-family:'Caveat',cursive;
+    font-size:26px;
+    color:#2a3f66;
+    background:none;border:none;
+    cursor:pointer;
+    padding:4px 2px;
+    border-bottom:2px dashed rgba(42,63,102,.55);
+    transition:transform .2s, color .2s, border-color .2s;
+  }
+  .reveal-link:hover{color:#163b7a;border-color:#163b7a;transform:translateX(3px);}
+  .reveal-link::after{content:" →";}
+
+  .sender-wrap{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transform:translateY(20px);
+    transition:max-height 1.1s ease, opacity 1s ease .15s, transform 1s ease .15s;
+  }
+  .sender-wrap.show{
+    max-height:3000px;
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .footer-note{
+    margin-top:26px;
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:13px;
+    font-style:italic;
+    font-family:'Fraunces',serif;
+  }
+  .restart{
+    display:inline-block;margin-top:8px;
+    background:none;border:none;
+    color:#cfe0ff;
+    font:600 13px 'Nunito',sans-serif;
+    text-decoration:underline;cursor:pointer;opacity:.7;
+  }
+  .restart:hover{opacity:1;}
+
+  @media (min-width:600px){
+    .paper{padding:58px 58px 48px;font-size:18px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .star,.cloud,.dust,.bear-glow,.bear-float,.tiny-orb{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ambient sky -->
+<div class="sky-bg" aria-hidden="true">
+  <div class="moon"></div>
+  <!-- stars will be injected by JS -->
+  <!-- clouds -->
+  <svg class="cloud" style="top:18%;width:180px;animation-duration:60s;animation-delay:-10s;" viewBox="0 0 120 60"><ellipse cx="60" cy="36" rx="50" ry="14" fill="#cfe0ff"/><ellipse cx="38" cy="28" rx="22" ry="16" fill="#cfe0ff"/><ellipse cx="74" cy="24" rx="26" ry="18" fill="#cfe0ff"/></svg>
+  <svg class="cloud" style="top:55%;width:220px;animation-duration:80s;animation-delay:-40s;opacity:.15;" viewBox="0 0 120 60"><ellipse cx="60" cy="36" rx="50" ry="14" fill="#cfe0ff"/><ellipse cx="38" cy="28" rx="22" ry="16" fill="#cfe0ff"/><ellipse cx="74" cy="24" rx="26" ry="18" fill="#cfe0ff"/></svg>
+  <svg class="cloud" style="top:78%;width:160px;animation-duration:70s;animation-delay:-25s;opacity:.18;" viewBox="0 0 120 60"><ellipse cx="60" cy="36" rx="50" ry="14" fill="#cfe0ff"/><ellipse cx="38" cy="28" rx="22" ry="16" fill="#cfe0ff"/><ellipse cx="74" cy="24" rx="26" ry="18" fill="#cfe0ff"/></svg>
+</div>
+
+<main class="stage">
+
+  <!-- ============ SCREEN 1 ============ -->
+  <section class="screen active" id="s1" data-screen-label="01 Sambutan">
+    <div class="wrap">
+
+      <div class="bear-stage">
+        <div class="bear-glow"></div>
+
+        <!-- blue teddy, sitting, tongue out -->
+        <svg class="bear-float" viewBox="0 0 260 240" aria-label="boneka beruang biru lucu">
+          <defs>
+            <radialGradient id="bearShade" cx="45%" cy="40%" r="65%">
+              <stop offset="0%" stop-color="#9cc6ee"/>
+              <stop offset="100%" stop-color="#5a95d6"/>
+            </radialGradient>
+            <radialGradient id="eyeShine" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#2a3f66"/>
+              <stop offset="100%" stop-color="#0f1e3a"/>
+            </radialGradient>
+          </defs>
+
+          <!-- ground shadow -->
+          <ellipse cx="130" cy="222" rx="82" ry="8" fill="#0a1a3a" opacity=".3"/>
+
+          <!-- back leg -->
+          <ellipse cx="168" cy="192" rx="30" ry="22" fill="#4b84c9"/>
+          <ellipse cx="178" cy="196" rx="13" ry="9" fill="#cfe3fb"/>
+          <circle cx="173" cy="193" r="1.8" fill="#1e3a66"/>
+          <circle cx="179" cy="196" r="1.8" fill="#1e3a66"/>
+          <circle cx="184" cy="193" r="1.8" fill="#1e3a66"/>
+
+          <!-- front leg -->
+          <ellipse cx="90" cy="200" rx="34" ry="20" fill="#4b84c9" transform="rotate(-8 90 200)"/>
+          <ellipse cx="68" cy="198" rx="15" ry="10" fill="#cfe3fb"/>
+          <circle cx="62" cy="195" r="1.9" fill="#1e3a66"/>
+          <circle cx="68" cy="197" r="1.9" fill="#1e3a66"/>
+          <circle cx="74" cy="195" r="1.9" fill="#1e3a66"/>
+
+          <!-- body -->
+          <ellipse cx="130" cy="156" rx="54" ry="46" fill="url(#bearShade)"/>
+          <!-- soft belly -->
+          <ellipse cx="130" cy="170" rx="28" ry="22" fill="#b9d5f2" opacity=".6"/>
+
+          <!-- arms -->
+          <ellipse cx="90" cy="158" rx="16" ry="22" fill="#4b84c9" transform="rotate(-32 90 158)"/>
+          <ellipse cx="172" cy="140" rx="14" ry="20" fill="#4b84c9" transform="rotate(22 172 140)"/>
+
+          <!-- head -->
+          <circle cx="130" cy="82" r="52" fill="url(#bearShade)"/>
+
+          <!-- bow (in front of neck) -->
+          <path d="M118 128 L100 118 L100 140 Z" fill="#e86a5c"/>
+          <path d="M142 128 L160 118 L160 140 Z" fill="#e86a5c"/>
+          <ellipse cx="130" cy="130" rx="9" ry="7" fill="#c0493d"/>
+          <path d="M126 136 L122 150" stroke="#c0493d" stroke-width="3" stroke-linecap="round"/>
+          <path d="M134 136 L138 150" stroke="#c0493d" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- ears -->
+          <circle cx="84" cy="46" r="17" fill="#4b84c9"/>
+          <circle cx="176" cy="46" r="17" fill="#4b84c9"/>
+          <circle cx="84" cy="48" r="9" fill="#cfe3fb"/>
+          <circle cx="176" cy="48" r="9" fill="#cfe3fb"/>
+
+          <!-- muzzle -->
+          <ellipse cx="130" cy="98" rx="24" ry="18" fill="#eaf3ff"/>
+
+          <!-- round shiny eyes -->
+          <g>
+            <circle cx="112" cy="80" r="7.5" fill="url(#eyeShine)"/>
+            <circle cx="148" cy="80" r="7.5" fill="url(#eyeShine)"/>
+            <!-- highlight -->
+            <circle cx="110" cy="77.5" r="2.6" fill="#fff"/>
+            <circle cx="146" cy="77.5" r="2.6" fill="#fff"/>
+            <circle cx="114.5" cy="83" r="1.1" fill="#fff" opacity=".8"/>
+            <circle cx="150.5" cy="83" r="1.1" fill="#fff" opacity=".8"/>
+          </g>
+
+          <!-- cheeks -->
+          <ellipse cx="102" cy="97" rx="6" ry="4.5" fill="#f5a8b4" opacity=".75"/>
+          <ellipse cx="158" cy="97" rx="6" ry="4.5" fill="#f5a8b4" opacity=".75"/>
+
+          <!-- nose -->
+          <ellipse cx="130" cy="94" rx="4.5" ry="3.2" fill="#1e3a66"/>
+
+          <!-- mouth with tongue out -->
+          <!-- upper lip line -->
+          <path d="M130 97 L130 102" stroke="#1e3a66" stroke-width="2" stroke-linecap="round"/>
+          <path d="M130 102 Q124 107 121 104" stroke="#1e3a66" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M130 102 Q136 107 139 104" stroke="#1e3a66" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- tongue -->
+          <path d="M127 104 Q130 114 133 104 Q131 112 127 104 Z" fill="#ff9ab0" stroke="#e07a90" stroke-width=".8"/>
+          <path d="M130 106 L130 111" stroke="#e07a90" stroke-width=".8" opacity=".7"/>
+        </svg>
+      </div>
+
+      <h1 class="hello">Hai, kamu datang juga.</h1>
+      <p class="sub">Aku boneka biru kecil yang baru aja sampai di duniamu. Sebelum kita lanjut, boleh minta satu hal?</p>
+
+      <div class="name-label">kasih aku nama, ya?</div>
+      <div class="field">
+        <input id="nameInput" type="text" maxlength="20" placeholder="ketik nama untukku…" autocomplete="off" spellcheck="false"/>
+      </div>
+
+      <button class="btn" id="goBtn">lanjut</button>
+      <div class="hint">19 cm · biru · siap jadi teman</div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 2 ============ -->
+  <section class="screen" id="s2" data-screen-label="02 Transisi">
+    <div class="lines">
+      <div class="tiny-orb" id="tb"></div>
+      <div class="line name" id="l1"></div>
+      <div class="line" id="l2">nama yang bagus.</div>
+      <div class="line" id="l3">oke, sekarang aku punya identitas.</div>
+      <div class="line" id="l4">dan aku punya sesuatu buat kamu…</div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 3+4 (scrollable letters) ============ -->
+  <section class="screen" id="s3" data-screen-label="03 Surat">
+    <div class="letters">
+      <div class="letter-head">
+        <div class="kicker">✦ surat kedua ✦</div>
+        <h2>dari kantong birumu yang kecil</h2>
+      </div>
+
+      <!-- LETTER 1 — from bear -->
+      <article class="paper" id="paper-bear">
+        <div class="stamp">untuk<b>Suci</b>19cm</div>
+
+        <p class="salut">Hai lagi. Ini aku, <span id="nameOut">si biru</span>.</p>
+
+        <p>Makasih ya udah kasih aku nama. Sekarang aku resmi jadi milikmu.</p>
+
+        <p>Kamu mau tahu kenapa aku bisa sampai di sini?</p>
+
+        <p>Jadi ceritanya, suatu malam dia lagi scroll HP, iseng masuk live toko online. Layarnya rame, orang-orang rebutan boneka yang lebih besar, lebih warna-warni. Tapi dia malah diam, matanya jatuh ke aku. Si kecil biru di pojok.</p>
+
+        <p>Dia ngetik:</p>
+        <p class="pull">“Kak, yang biru masih ada? Yang kecil itu.”</p>
+
+        <p>Kakaknya sampai cari-cari dulu. Terus ngangkat aku ke kamera. “Yang ini?”</p>
+
+        <p>“Iya kak, itu. Aku ambil.”</p>
+
+        <p>Nggak pakai mikir lama. Alasannya simpel banget: <em>kamu suka biru, dia juga.</em> Satu warna yang sama, satu hal kecil yang nyambung tanpa perlu dijelasin.</p>
+
+        <p>Aku cuma 19 cm. Nggak bisa ngomong, nggak bisa meluk balik. Tapi kalau suatu malam kamu capek atau lagi sendirian, genggam aku erat-erat. Di balik benang-benang biru ini ada doa dari seseorang yang diam-diam selalu pengen lihat kamu senyum.</p>
+
+        <p>Oh iya, hampir lupa. Dia nitip surat juga buat kamu.</p>
+
+        <p style="text-align:center;margin-top:14px;">
+          <button class="reveal-link" id="revealBtn">buka surat dari dia</button>
+        </p>
+      </article>
+
+      <!-- LETTER 2 — from sender, hidden until revealed -->
+      <div class="sender-wrap" id="senderWrap">
+        <article class="paper sender">
+          <div class="stamp v2">dari<b>dia</b>untuk kamu</div>
+
+          <p class="salut">Hai Suci.</p>
+
+          <p>Kalau kamu baca ini, berarti kamu udah kenalan sama si biru kecil itu. Semoga dia udah dapet nama yang bagus.</p>
+
+          <p>Aku nggak tahu harus mulai dari mana, jadi aku mulai dari yang paling penting aja.</p>
+
+          <p class="pull">Selamat ulang tahun.</p>
+
+          <p>Aku nggak tahu harus ngasih apa, jadi aku pilih sesuatu yang bisa nemenin kamu waktu aku nggak bisa. Boneka kecil, warna biru, karena kita sama-sama suka warna itu. Hal kecil, tapi semoga cukup buat bikin kamu tahu kalau ada orang yang mikirin kamu.</p>
+
+          <p>Semoga tahun ini lebih baik dari tahun kemarin. Semoga kamu sehat, semoga kamu bahagia, dan semoga hal-hal baik datang ke kamu lebih sering dari yang kamu kira.</p>
+
+          <div class="sign">
+            Dari aku,<br/>
+            Nur Paujiana
+          </div>
+        </article>
+      </div>
+
+      <div class="footer-note">
+        tiup lilin imajiner sekarang, ya.
+        <br/>
+        <button class="restart" id="restart">mulai dari awal</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  // ---- stars & dust ----
+  const sky = document.querySelector('.sky-bg');
+  const starCount = 45;
+  for(let i=0;i<starCount;i++){
+    const s=document.createElement('span');
+    s.className='star'+(Math.random()<.25?' big':'');
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*85+'%';
+    s.style.animationDelay=(-Math.random()*4)+'s';
+    s.style.animationDuration=(2.6+Math.random()*2.5)+'s';
+    sky.appendChild(s);
+  }
+  for(let i=0;i<8;i++){
+    const d=document.createElement('span');
+    d.className='dust';
+    d.style.left=Math.random()*100+'%';
+    d.style.bottom='0';
+    d.style.animationDelay=(-Math.random()*14)+'s';
+    d.style.animationDuration=(10+Math.random()*10)+'s';
+    sky.appendChild(d);
+  }
+
+  // ---- screens ----
+  const input = document.getElementById('nameInput');
+  const btn = document.getElementById('goBtn');
+  const s1 = document.getElementById('s1');
+  const s2 = document.getElementById('s2');
+  const s3 = document.getElementById('s3');
+  const l1 = document.getElementById('l1');
+  const l2 = document.getElementById('l2');
+  const l3 = document.getElementById('l3');
+  const l4 = document.getElementById('l4');
+  const tb = document.getElementById('tb');
+  const revealBtn = document.getElementById('revealBtn');
+  const senderWrap = document.getElementById('senderWrap');
+
+  function fillName(n){
+    document.getElementById('nameOut').textContent = n;
+    l1.textContent = n + '…';
+  }
+
+  function activate(el){
+    [s1,s2,s3].forEach(s=>s.classList.remove('active'));
+    el.classList.add('active');
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+
+  function updateBtn(){
+    btn.classList.toggle('ready', input.value.trim().length>0);
+  }
+
+  input.addEventListener('input', updateBtn);
+  input.addEventListener('keydown', e=>{
+    if(e.key==='Enter' && input.value.trim()){ go(); }
+  });
+
+  function go(){
+    const name = input.value.trim();
+    if(!name) return;
+    localStorage.setItem('bearName', name);
+    fillName(name);
+    runTransition();
+  }
+  btn.addEventListener('click', go);
+
+  function runTransition(){
+    activate(s2);
+    localStorage.setItem('bearScreen','2');
+    [l1,l2,l3,l4].forEach(el=>el.classList.remove('show'));
+    tb.classList.remove('show');
+
+    setTimeout(()=>tb.classList.add('show'), 250);
+    setTimeout(()=>l1.classList.add('show'), 550);
+    setTimeout(()=>l2.classList.add('show'), 550 + 1800);
+    setTimeout(()=>l3.classList.add('show'), 550 + 1800*2);
+    setTimeout(()=>l4.classList.add('show'), 550 + 1800*3);
+    setTimeout(()=>{
+      activate(s3);
+      localStorage.setItem('bearScreen','3');
+    }, 550 + 1800*4 + 1200);
+  }
+
+  // reveal letter 2
+  revealBtn.addEventListener('click', ()=>{
+    senderWrap.classList.add('show');
+    revealBtn.disabled = true;
+    revealBtn.style.opacity = '.5';
+    revealBtn.style.pointerEvents = 'none';
+    setTimeout(()=>{
+      senderWrap.scrollIntoView ? 
+        // avoid scrollIntoView — compute instead
+        window.scrollTo({top: senderWrap.getBoundingClientRect().top + window.scrollY - 30, behavior:'smooth'}) :
+        null;
+    }, 350);
+  });
+
+  document.getElementById('restart').addEventListener('click',()=>{
+    localStorage.removeItem('bearName');
+    localStorage.removeItem('bearScreen');
+    input.value='';
+    updateBtn();
+    senderWrap.classList.remove('show');
+    revealBtn.disabled = false;
+    revealBtn.style.opacity = '';
+    revealBtn.style.pointerEvents = '';
+    activate(s1);
+  });
+
+  // restore
+  const saved = localStorage.getItem('bearName');
+  const savedScreen = localStorage.getItem('bearScreen');
+  if(saved){
+    input.value = saved;
+    updateBtn();
+    fillName(saved);
+  }
+  if(saved && savedScreen==='3'){
+    activate(s3);
+  }
+})();
+</script>
+</body>
+</html>
